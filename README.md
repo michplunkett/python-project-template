@@ -25,7 +25,7 @@ This repository is a template for a Python project that uses `uv`. It does the b
 │   ├── pull_request_template.md
 │   └── workflows/
 │       ├── check-pr-title.yml    # PR title rules
-│       └── ci.yml                # one job: format and lint, type check, tests
+│       └── ci.yaml               # one job: format and lint, type check, tests
 ├── project/
 │   ├── __init__.py
 │   └── __main__.py               # entry point: `python -m project`
@@ -49,10 +49,9 @@ Run these from the repository root.
 |------------------------|-----------------------------------------------------------|
 | `make install`         | Runs `uv sync`: installs dependencies into `.venv`.       |
 | `make run`             | Runs `python -m project`, which executes `project/__main__.py`. |
-| `make typecheck`       | Runs `ty check`.                                          |
 | `make test`            | Runs `pytest -vs tests/`.                                 |
 | `make test-and-fail`   | Runs `pytest -vsx tests/`: stops at the first failure.    |
-| `make format`          | Runs `pre-commit run --all-files`. This is the default target. |
+| `make format`          | Runs `pre-commit run --all-files` (ruff, `ty` type check, and the other hooks). This is the default target. |
 
 The `make` targets call `pytest` and `python` directly, so activate the environment first. Without activating it,
 use `uv run pytest tests` and `uv run python -m project` instead.
@@ -65,7 +64,7 @@ Follow these when changing code, whether you are a person or an AI assistant.
 - **Formatting:** do not hand-format code. Run `make format`, which applies the `ruff` rules (configured in
   `pyproject.toml`) and the other `pre-commit` hooks. Files may be modified by the run; re-run until it makes no
   changes. Change ruff settings in `pyproject.toml`, not in the hook arguments.
-- **Types:** `make typecheck` must pass. Add type annotations to new code.
+- **Types:** the `ty` hook in `.pre-commit-config.yaml` (run by `make format`) must pass. Add type annotations to new code.
 - **Docstrings:** every Python module starts with a docstring before any other statement (enforced by the
   `check-docstring-first` hook).
 - **Tests:**
@@ -81,10 +80,9 @@ Follow these when changing code, whether you are a person or an AI assistant.
 - **HTTP:** use [`requests`](https://requests.readthedocs.io/en/latest/) for calls to external APIs.
 
 ## Before Opening a Pull Request
-1. `make format` runs cleanly and leaves no further changes.
-2. `make typecheck` passes.
-3. `make test` passes.
-4. The PR title follows the rules below.
+1. `make format` runs cleanly, including the `ty` type check, and leaves no further changes.
+2. `make test` passes.
+3. The PR title follows the rules below.
 
 If your PR is not ready for review for whatever reason, please mark it as a
 [draft](https://github.blog/news-insights/product-news/introducing-draft-pull-requests/). Do not mark it as open until
@@ -95,8 +93,8 @@ GitHub Actions fail the PR, and block merging, if any of these are not met:
 - **Check-PR-Title:** the title is in the present imperative tense (for example "Fix issue in the dispatcher where…" or
   "Improve our handling of…"), not past tense or `-ing` form ("Fixed…", "Fixing…"). The first word must be
   capitalized (a leading emoji is fine), and the title must not start with `WIP`.
-- **CI** (the single `ci` job in `ci.yml`, run on Python 3.14): `pre-commit` finds nothing to change, `ty`
-  reports no errors, and `pytest` passes.
+- **CI** (the single `ci` job in `ci.yaml`, run on Python 3.14): `pre-commit` finds nothing to change and its hooks
+  (including the `ty` type check) pass, and `pytest` passes.
 
 ## Required Post-templating Changes
 1. Create a new repository, [using this one as a template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).

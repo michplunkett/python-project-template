@@ -60,3 +60,12 @@ repos:
         args:
           - --target-version=py314
           - --line-length=80
+
+  - repo: local
+    hooks:
+      - id: ty
+        name: ty check
+        entry: uv run ty check
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false

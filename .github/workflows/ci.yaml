@@ -27,11 +27,8 @@ jobs:
       - name: Install the project
         run: uv sync --all-extras
 
-      - name: Format and lint
+      - name: Format, lint and type check
         run: uv run pre-commit run --all-files --show-diff-on-failure
-
-      - name: Type check
-        run: uv run ty check
 
       - name: Test
         run: uv run pytest tests
