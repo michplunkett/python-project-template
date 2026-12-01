@@ -5,7 +5,7 @@ repos:
       - id: nbqa-ruff
         args:
           - --fix
-          - --target-version=py311
+          - --target-version=py314
           - --ignore=E721,E722
           - --line-length=80
       - id: nbqa-black
@@ -51,12 +51,12 @@ repos:
         types_or: [python,pyi]
         args:
           - --fix
-          - --target-version=py312
+          - --target-version=py314
           - --select=B,C,E,F,W,I,ERA,N,RUF
           - --line-length=80
           - --ignore=E261,E501
       - id: ruff-format
         types_or: [ python,pyi]
         args:
-          - --target-version=py312
+          - --target-version=py314
           - --line-length=80

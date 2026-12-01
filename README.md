@@ -4,7 +4,7 @@ This repository is a template for a Python project that uses `uv`. It does the b
 (dependency management, formatting, linting, testing, CI) so that people can hit the ground running with their ideas.
 
 ## Quick Facts
-- **Language:** Python `>=3.14` (`.python-version` pins `3.14`; CI tests 3.14 and 3.15).
+- **Language:** Python `3.14` only (`requires-python = "==3.14.*"`; `.python-version` pins `3.14`; CI tests 3.14).
 - **Package manager:** [`uv`](https://docs.astral.sh/uv/) version `0.13.8`. Dependencies live in `pyproject.toml` and
   are locked in `uv.lock`.
 - **Task runner:** `make` (all targets are in the `Makefile`).
@@ -95,7 +95,7 @@ GitHub Actions fail the PR, and block merging, if any of these are not met:
 - **Check-PR-Title:** the title is in the present imperative tense (for example "Fix issue in the dispatcher where…" or
   "Improve our handling of…"), not past tense or `-ing` form ("Fixed…", "Fixing…"). The first word must be
   capitalized (a leading emoji is fine), and the title must not start with `WIP`.
-- **CI** (the single `ci` job in `ci.yml`, run on Python 3.14 and 3.15): `pre-commit` finds nothing to change, `ty`
+- **CI** (the single `ci` job in `ci.yml`, run on Python 3.14): `pre-commit` finds nothing to change, `ty`
   reports no errors, and `pytest` passes.
 
 ## Required Post-templating Changes
