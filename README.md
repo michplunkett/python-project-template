@@ -40,6 +40,15 @@ draft: [PR Draft](https://github.blog/news-insights/product-news/introducing-dra
 - Any modules should be added via the `uv add [module]` command.
   - Example: `uv add pre-commit`
 
+## Testing Conventions
+- Tests live in the `tests` directory and are run with `make test`.
+- When several tests share the same logic and differ only in their inputs or expected outputs, write a single test
+  decorated with [`pytest.mark.parametrize`](https://docs.pytest.org/en/stable/how-to/parametrize.html) instead of
+  copying the test or looping inside it.
+  - Pass the argument names as a tuple and the cases as a list, and give each case a readable `id` with `pytest.param`.
+  - `tests/test_example.py` is a working example, including how to parametrize tests that expect an exception.
+  - The `PT` rules from `ruff` (run via `make format`) enforce the parametrize style.
+
 ## Standard Commands
 - `make create-requirements`: Creates and/or updates the `requirements.txt` file.
 - `make env`: Creates a `uv` virtual environment.
