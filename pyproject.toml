@@ -14,7 +14,19 @@ dev = [
     "pre-commit>=4.0.1",
     "pytest>=8.3.4",
     "responses>=0.25.3",
+    "ty>=0.0.94",
 ]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 80
+
+[tool.ruff.lint]
+select = ["B", "C", "E", "F", "W", "I", "ERA", "N", "PT", "RUF"]
+ignore = ["E261", "E501"]
+
+[tool.ty.src]
+include = ["project", "tests"]
 
 [tool.pytest.ini_options]
 minversion = "8.3"
