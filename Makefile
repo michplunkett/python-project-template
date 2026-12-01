@@ -2,10 +2,6 @@
 # https://www.gnu.org/software/make/manual/html_node/Introduction.html
 .DEFAULT_GOAL := format
 
-.PHONY: env
-env:
-	uv venv
-
 .PHONY: install
 install:
 	uv sync
