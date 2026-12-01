@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/nbQA-dev/nbQA
-    rev: 1.9.1
+    rev: 1.10.0
     hooks:
       - id: nbqa-ruff
         args:
@@ -45,7 +45,7 @@ repos:
       - id: python-no-log-warn
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.14.14
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         types_or: [python,pyi]
