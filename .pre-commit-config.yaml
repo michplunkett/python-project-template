@@ -1,11 +1,11 @@
 repos:
   - repo: https://github.com/nbQA-dev/nbQA
-    rev: 1.9.1
+    rev: 1.10.0
     hooks:
       - id: nbqa-ruff
         args:
           - --fix
-          - --target-version=py311
+          - --target-version=py314
           - --ignore=E721,E722
           - --line-length=80
       - id: nbqa-black
@@ -45,18 +45,27 @@ repos:
       - id: python-no-log-warn
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.14.14
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         types_or: [python,pyi]
         args:
           - --fix
-          - --target-version=py312
+          - --target-version=py314
           - --select=B,C,E,F,W,I,ERA,N,RUF
           - --line-length=80
           - --ignore=E261,E501
       - id: ruff-format
         types_or: [ python,pyi]
         args:
-          - --target-version=py312
+          - --target-version=py314
           - --line-length=80
+
+  - repo: local
+    hooks:
+      - id: ty
+        name: ty check
+        entry: uv run ty check
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false

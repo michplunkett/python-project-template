@@ -2,12 +2,33 @@
 name = "python-project-template"
 version = "0.1.0"
 description = "This repository is a template for a uv project using the poetry container. The intent is to do all the basic lifting for a python project so that people can hit the ground running with their ideas."
-authors = ["michplunkett"]
+authors = [{ name = "Your Name", email = "your.email@example.com" }]
 readme = "README.md"
-requires-python = ">=3.12.0"
+requires-python = "==3.14.*"
 dependencies = [
+    "requests>=2.32.3",
+]
+
+[dependency-groups]
+dev = [
     "pre-commit>=4.0.1",
     "pytest>=8.3.4",
-    "requests>=2.32.3",
     "responses>=0.25.3",
+    "ty>=0.0.94",
 ]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 80
+
+[tool.ruff.lint]
+select = ["B", "C", "E", "F", "W", "I", "ERA", "N", "PT", "RUF"]
+ignore = ["E261", "E501"]
+
+[tool.ty.src]
+include = ["project", "tests"]
+
+[tool.pytest.ini_options]
+minversion = "8.3"
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config"]
