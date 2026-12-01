@@ -50,7 +50,6 @@ draft: [PR Draft](https://github.blog/news-insights/product-news/introducing-dra
   - The `PT` rules from `ruff` (run via `make format`) enforce the parametrize style.
 
 ## Standard Commands
-- `make create-requirements`: Creates and/or updates the `requirements.txt` file.
 - `make env`: Creates a `uv` virtual environment.
 - `make format`: Runs `pre-commit`.
 - `make run`: Runs the `main` function in the `project` folder.

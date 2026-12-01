@@ -10,12 +10,8 @@ env:
 install:
 	uv sync
 
-.PHONY: create-requirements
-create-requirements:
-	uv pip compile --generate-hashes pyproject.toml > requirements.txt
-
 .PHONY: format
-format: create-requirements
+format:
 	pre-commit run --all-files
 
 .PHONY: test
